@@ -1,0 +1,15 @@
+services:
+  notify_api:
+    container_name: notify_api
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    stdin_open: True
+    tty: True
+    restart: always
+    ports:
+      - "8002:8002"
+    volumes:
+      - .:/app
+    env_file:
+      - .env
